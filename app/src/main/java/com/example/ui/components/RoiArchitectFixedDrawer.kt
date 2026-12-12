@@ -273,166 +273,180 @@ fun RoiArchitectFixedDrawer(
           .widthIn(min = 280.dp, max = 330.dp)
           .testTag("roi_architect_drawer"),
       ) {
-        Column(
-          modifier = Modifier
-            .fillMaxSize()
-            .padding(18.dp)
-            .verticalScroll(rememberScrollState()),
-          verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+        Box(modifier = Modifier.fillMaxSize()) {
+          Image(
+            painter = painterResource(id = R.drawable.img_roi_architect_logo_1797102478159),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alpha = 0.2f,
+            modifier = Modifier.fillMaxSize(),
+          )
+          Box(
+            modifier = Modifier
+              .fillMaxSize()
+              .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.84f)),
+          )
+          Column(
+            modifier = Modifier
+              .fillMaxSize()
+              .padding(18.dp)
+              .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
           ) {
             Row(
+              modifier = Modifier.fillMaxWidth(),
               verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(10.dp),
-              modifier = Modifier.weight(1f),
+              horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-              Image(
-                painter = painterResource(id = R.drawable.img_roi_architect_logo_1797102478159),
-                contentDescription = "Logo The ROI Architect",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                  .size(44.dp)
-                  .clip(CircleShape),
-              )
-              Column {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.weight(1f),
+              ) {
+                Image(
+                  painter = painterResource(id = R.drawable.img_roi_architect_logo_1797102478159),
+                  contentDescription = "Logo The ROI Architect",
+                  contentScale = ContentScale.Crop,
+                  modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape),
+                )
+                Column {
+                  Text(
+                    text = "THE ROI ARCHITECT™",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = primaryColor,
+                  )
+                  Text(
+                    text = "Giovanni Burdi · Founder",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  )
+                }
+              }
+              IconButton(
+                onClick = { onDrawerOpenChange(false) },
+                modifier = Modifier.size(48.dp).testTag("roi_drawer_close_btn"),
+              ) {
+                Icon(Icons.Default.Close, contentDescription = "Chiudi cassetto The ROI Architect")
+              }
+            }
+
+            HorizontalDivider()
+
+            Surface(
+              shape = RoundedCornerShape(14.dp),
+              color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+              border = BorderStroke(1.dp, GoldPrimary.copy(alpha = 0.35f)),
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.Default.Copyright,
+                    contentDescription = "Copyright 2026",
+                    tint = primaryColor,
+                    modifier = Modifier.size(18.dp),
+                  )
+                  Text(
+                    text = "© 2026 · Tutti i diritti riservati",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = primaryColor,
+                  )
+                }
                 Text(
-                  text = "THE ROI ARCHITECT™",
-                  style = MaterialTheme.typography.titleMedium,
-                  color = primaryColor,
+                  text = "Questa applicazione è stata sviluppata da Giovanni Burdi, fondatore di The ROI Architect™.",
+                  style = MaterialTheme.typography.bodySmall,
                 )
                 Text(
-                  text = "Giovanni Burdi · Founder",
-                  style = MaterialTheme.typography.labelSmall,
+                  text = "Tutti i diritti di proprietà intellettuale e sfruttamento sono attribuibili a Giovanni Burdi — The ROI Architect™.",
+                  style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
               }
             }
-            IconButton(
-              onClick = { onDrawerOpenChange(false) },
-              modifier = Modifier.size(48.dp).testTag("roi_drawer_close_btn"),
-            ) {
-              Icon(Icons.Default.Close, contentDescription = "Chiudi cassetto The ROI Architect")
-            }
-          }
 
-          HorizontalDivider()
+            Text(
+              text = "Collegamenti Ufficiali",
+              style = MaterialTheme.typography.labelMedium,
+              color = primaryColor,
+            )
 
-          Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-            border = BorderStroke(1.dp, GoldPrimary.copy(alpha = 0.35f)),
-            modifier = Modifier.fillMaxWidth(),
-          ) {
-            Column(
-              modifier = Modifier.padding(14.dp),
-              verticalArrangement = Arrangement.spacedBy(8.dp),
+            // Official Website Link
+            OutlinedButton(
+              onClick = { openExternalUrl(ROI_OFFICIAL_SITE) },
+              modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+                .testTag("roi_official_site_link"),
             ) {
-              Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-              ) {
-                Icon(
-                  imageVector = Icons.Default.Copyright,
-                  contentDescription = "Copyright 2026",
-                  tint = primaryColor,
-                  modifier = Modifier.size(18.dp),
-                )
-                Text(
-                  text = "© 2026 · Tutti i diritti riservati",
-                  style = MaterialTheme.typography.titleSmall,
-                  color = primaryColor,
-                )
-              }
-              Text(
-                text = "Questa applicazione è stata sviluppata da Giovanni Burdi, fondatore di The ROI Architect™.",
-                style = MaterialTheme.typography.bodySmall,
+              Icon(
+                imageVector = Icons.Default.Language,
+                contentDescription = "Sito ufficiale",
+                tint = primaryColor,
+                modifier = Modifier.size(20.dp),
               )
-              Text(
-                text = "Tutti i diritti di proprietà intellettuale e sfruttamento sono attribuibili a Giovanni Burdi — The ROI Architect™.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              Spacer(Modifier.width(10.dp))
+              Text("Sito Ufficiale · The ROI Architect™", modifier = Modifier.weight(1f))
+              Icon(
+                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
               )
             }
+
+            // LinkedIn Company Page Link with LinkedIn Logo
+            OutlinedButton(
+              onClick = { openExternalUrl(ROI_LINKEDIN_COMPANY) },
+              modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+                .testTag("roi_linkedin_company_link"),
+            ) {
+              Image(
+                painter = painterResource(id = R.drawable.ic_linkedin_logo),
+                contentDescription = "Logo LinkedIn The ROI Architect",
+                modifier = Modifier.size(20.dp),
+              )
+              Spacer(Modifier.width(10.dp))
+              Text("LinkedIn · The ROI Architect™", modifier = Modifier.weight(1f))
+              Icon(
+                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+              )
+            }
+
+            // LinkedIn Founder Profile Link with LinkedIn Logo
+            OutlinedButton(
+              onClick = { openExternalUrl(ROI_LINKEDIN_FOUNDER) },
+              modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+                .testTag("roi_linkedin_founder_link"),
+            ) {
+              Image(
+                painter = painterResource(id = R.drawable.ic_linkedin_logo),
+                contentDescription = "Logo LinkedIn Giovanni Burdi",
+                modifier = Modifier.size(20.dp),
+              )
+              Spacer(Modifier.width(10.dp))
+              Text("LinkedIn · Giovanni Burdi", modifier = Modifier.weight(1f))
+              Icon(
+                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+              )
+            }
+
+            Spacer(Modifier.height(8.dp))
           }
-
-          Text(
-            text = "Collegamenti Ufficiali",
-            style = MaterialTheme.typography.labelMedium,
-            color = primaryColor,
-          )
-
-          // Official Website Link
-          OutlinedButton(
-            onClick = { openExternalUrl(ROI_OFFICIAL_SITE) },
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(50.dp)
-              .testTag("roi_official_site_link"),
-          ) {
-            Icon(
-              imageVector = Icons.Default.Language,
-              contentDescription = "Sito ufficiale",
-              tint = primaryColor,
-              modifier = Modifier.size(20.dp),
-            )
-            Spacer(Modifier.width(10.dp))
-            Text("Sito Ufficiale · The ROI Architect™", modifier = Modifier.weight(1f))
-            Icon(
-              imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-              contentDescription = null,
-              modifier = Modifier.size(16.dp),
-            )
-          }
-
-          // LinkedIn Company Page Link with LinkedIn Logo
-          OutlinedButton(
-            onClick = { openExternalUrl(ROI_LINKEDIN_COMPANY) },
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(50.dp)
-              .testTag("roi_linkedin_company_link"),
-          ) {
-            Image(
-              painter = painterResource(id = R.drawable.ic_linkedin_logo),
-              contentDescription = "Logo LinkedIn The ROI Architect",
-              modifier = Modifier.size(20.dp),
-            )
-            Spacer(Modifier.width(10.dp))
-            Text("LinkedIn · The ROI Architect™", modifier = Modifier.weight(1f))
-            Icon(
-              imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-              contentDescription = null,
-              modifier = Modifier.size(16.dp),
-            )
-          }
-
-          // LinkedIn Founder Profile Link with LinkedIn Logo
-          OutlinedButton(
-            onClick = { openExternalUrl(ROI_LINKEDIN_FOUNDER) },
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(50.dp)
-              .testTag("roi_linkedin_founder_link"),
-          ) {
-            Image(
-              painter = painterResource(id = R.drawable.ic_linkedin_logo),
-              contentDescription = "Logo LinkedIn Giovanni Burdi",
-              modifier = Modifier.size(20.dp),
-            )
-            Spacer(Modifier.width(10.dp))
-            Text("LinkedIn · Giovanni Burdi", modifier = Modifier.weight(1f))
-            Icon(
-              imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-              contentDescription = null,
-              modifier = Modifier.size(16.dp),
-            )
-          }
-
-          Spacer(Modifier.height(8.dp))
         }
       }
     }
