@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0d12">
+    <meta name="description" content="Safe Guardian — console dimostrativa di sicurezza e quarantena operativa.">
+    <title>Safe Guardian · Console</title>
+    <link rel="icon" href="/app/src/main/res/mipmap-mdpi/ic_launcher.png">
+    <link rel="stylesheet" href="/web/styles.css">
+    <script src="/web/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-route="home" aria-label="Safe Guardian, home">
+          <img src="/app/src/main/res/drawable/img_safe_guardian_emblem_1797100642481.jpg" alt="">
+          <span><strong>SAFE GUARDIAN</strong><small>CONTROL CONSOLE</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Navigazione principale">
+          <button class="nav-item active" data-route="home"><span class="nav-icon">⌂</span>Panoramica</button>
+          <button class="nav-item" data-route="security"><span class="nav-icon">◈</span>Sicurezza</button>
+          <button class="nav-item" data-route="operations"><span class="nav-icon">⌁</span>Operazioni</button>
+          <button class="nav-item" data-route="settings"><span class="nav-icon">⚙</span>Impostazioni</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="connection-card">
+            <span class="status-dot muted"></span>
+            <div><strong>Backend locale</strong><small>Non connesso</small></div>
+            <span class="offline-label">OFFLINE</span>
+          </div>
+          <div class="profile-row">
+            <div class="avatar">SG</div>
+            <div><strong>Operatore</strong><small>Safe Vault · Base</small></div>
+            <span class="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Apri navigazione">☰</button>
+          <div class="breadcrumbs"><span>Safe Guardian</span><span class="crumb-separator">/</span><strong id="page-crumb">Panoramica</strong></div>
+          <div class="topbar-actions">
+            <span class="top-status"><span class="status-dot muted"></span><span id="top-connection">Sistema offline</span></span>
+            <button class="icon-button" id="theme-toggle" aria-label="Cambia tema" title="Cambia tema">☼</button>
+            <button class="language-button" id="language-toggle">IT <span>⌄</span></button>
+            <button class="panic-button" id="panic-button"><span>⏻</span> Blocco emergenza</button>
+          </div>
+        </header>
+
+        <section class="content" id="content" aria-live="polite"></section>
+        <footer class="footer"><span>SAFE GUARDIAN <span class="footer-separator">/</span> CONSOLE WEB</span><span>Prototipo dimostrativo · Nessun backend collegato</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="modal" id="unlock-modal">
+      <form method="dialog" id="unlock-form">
+        <button class="modal-close" value="cancel" aria-label="Chiudi">×</button>
+        <div class="modal-symbol">◈</div>
+        <p class="eyebrow">VERIFICA LOCALE · DEMO</p>
+        <h2>Sblocca la cassaforte</h2>
+        <p class="muted-copy">L'accesso è simulato in questa demo. Il PIN fixture è <code>246810</code>.</p>
+        <label class="field-label" for="demo-pin">PIN dimostrativo</label>
+        <input id="demo-pin" name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+        <p class="form-error" id="pin-error" aria-live="polite"></p>
+        <button class="button primary full-width" type="submit">Verifica e sblocca <span>→</span></button>
+        <button class="text-button full-width" value="cancel">Annulla</button>
+      </form>
+    </dialog>
+  </body>
+</html>
