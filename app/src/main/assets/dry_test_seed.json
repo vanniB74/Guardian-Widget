@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "seedLabel": "SAFE_GUARDIAN_EXTERNAL_SEEDING_FIXTURES",
+  "notice": "Dati demo isolati in tabella esterna per dry test e Modalita Demo esplicita. Nessun segreto reale.",
+  "demoAuth": {
+    "demoPin": "246810",
+    "secQuestion": "Nome del primo server di test?",
+    "secAnswer": "aether"
+  },
+  "installMeta": {
+    "installId": "sg-inst-local-2026-001",
+    "packageVersion": "2.4.0",
+    "widgetVersion": "2.4.0",
+    "vaultVersion": "2.4.0",
+    "desktopConsole": "ROI Architect · Aether Workstation"
+  },
+  "demoQueue": [
+    { "id": "index_html_full", "src": "github", "status": "pending", "repo": "Safe-Link" },
+    { "id": "subsequent_patch", "src": "vercel", "status": "pending", "repo": "Safe-Link" },
+    { "id": "branch_merge", "src": "Safe-Link", "status": "pending", "repo": "Safe-Link" }
+  ],
+  "connectors": {
+    "master": {
+      "id": "conn-master-vault",
+      "name": "Cassaforte Master (ROI ARCHITECT)",
+      "level": "master",
+      "scope": "vault-offline-only",
+      "endpoint": "vault://offline/master-keyring",
+      "status": "online-local"
+    },
+    "children": [
+      {
+        "id": "conn-child-safelink",
+        "name": "Safe-Link Deploy Child",
+        "level": "child",
+        "parentId": "conn-master-vault",
+        "scope": "repo:Safe-Link/pull-merge",
+        "endpoint": "git://github.com/roi-architect/safe-link",
+        "status": "paired",
+        "certFingerprint": "sha256:9f2c8b11e4a07d33"
+      },
+      {
+        "id": "conn-child-vercel-preview",
+        "name": "Vercel Build Child",
+        "level": "child",
+        "parentId": "conn-master-vault",
+        "scope": "deploy:staging-quarantine",
+        "endpoint": "hook://local-bridge/vercel-quarantine",
+        "status": "paired",
+        "certFingerprint": "sha256:4d77e209c113aa8b"
+      }
+    ]
+  },
+  "tokens": [
+    {
+      "id": "tok-git-deploy",
+      "label": "Git Quarantine Bridge Token",
+      "connectorId": "conn-child-safelink",
+      "ageDays": 34,
+      "expiresInHours": 18,
+      "maxAgeDays": 30,
+      "status": "rotation_due"
+    },
+    {
+      "id": "tok-local-session",
+      "label": "Localhost Tunnel Ephemeral Token",
+      "connectorId": "conn-master-vault",
+      "ageDays": 1,
+      "expiresInHours": 0.03,
+      "maxAgeDays": 1,
+      "status": "healthy"
+    },
+    {
+      "id": "tok-staging-hook",
+      "label": "Staging Webhook Scoped Token",
+      "connectorId": "conn-child-vercel-preview",
+      "ageDays": 12,
+      "expiresInHours": 240,
+      "maxAgeDays": 30,
+      "status": "healthy"
+    }
+  ],
+  "encryptedPatchFolders": [
+    {
+      "repo": "Safe-Link",
+      "folderPath": "vault_patches/Safe-Link.enc",
+      "cipher": "AES-256-GCM",
+      "patchCount": 2,
+      "lastUpdated": "2026-12-12T09:15:00Z",
+      "integrityHash": "sha256:71aa99c4e08b3b1f",
+      "pendingUpgrade": true
+    },
+    {
+      "repo": "Aether-Console-Bridge",
+      "folderPath": "vault_patches/Aether-Console-Bridge.enc",
+      "cipher": "AES-256-GCM",
+      "patchCount": 0,
+      "lastUpdated": "2026-12-10T16:40:00Z",
+      "integrityHash": "sha256:18cd04a2b701e92a",
+      "pendingUpgrade": false
+    }
+  ],
+  "updateBundles": {
+    "valid": {
+      "packageVersion": "2.4.1",
+      "widgetVersion": "2.4.1",
+      "vaultVersion": "2.4.1",
+      "compatibleWidgetMin": "2.4.0",
+      "compatibleVaultMin": "2.4.0",
+      "widgetSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vaultSha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+      "signedBy": "webmaster@roi-architect.local",
+      "simulateVaultFailure": false
+    },
+    "atomicRollbackTest": {
+      "packageVersion": "2.5.0",
+      "widgetVersion": "2.5.0",
+      "vaultVersion": "2.5.0",
+      "compatibleWidgetMin": "2.4.0",
+      "compatibleVaultMin": "2.4.0",
+      "widgetSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vaultSha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+      "signedBy": "webmaster@roi-architect.local",
+      "simulateVaultFailure": true
+    }
+  },
+  "plusImportSamples": {
+    "windowsNotes": [
+      {
+        "source": "C:\\Users\\Operatore\\Documents\\SafeNotes\\deploy-env.md",
+        "kind": "markdown",
+        "preview": "ENDPOINT_ID=safe-link-child\nROTATION_POLICY=30d\n[TOKEN MASCHERATO: sg_ref_4819]"
+      }
+    ],
+    "clipboardSample": "CONNECTOR=Safe-Link\nREF_ID=child-01\nNOTE=Staging quarantine reference",
+    "screenshotMeta": {
+      "fileName": "credential-qr-capture.png",
+      "ocrSummary": "Rilevato riferimento connettore figlio Safe-Link (nessuna chiave in chiaro estratta)"
+    }
+  },
+  "externalInjectionTests": {
+    "invalidLang": "fr",
+    "xssPayload": "<img src=x onerror=\"window.__xss=1\">",
+    "nonSgLocalStorageKey": "external_user_session_token"
+  }
+}

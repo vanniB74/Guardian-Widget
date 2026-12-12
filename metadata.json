@@ -1,0 +1,6 @@
+{
+  "name": "Safe Guardian",
+  "description": "Remote Security Manager (Safe Vault & Safe Web) con permessi temporanei, sfida PIN/biometria, coda operativa, Watchdog e aggiornamenti atomici.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
